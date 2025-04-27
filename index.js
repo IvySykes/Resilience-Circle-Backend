@@ -31,10 +31,12 @@ Router.post('/submit',async (req,res)=>{
     console.log(req.body)
     const dataofuser = new classofschema2({username, email, password});
     await dataofuser.save();
+    res.json({message: "User Created"});
 })
 Router.get('/Profile/Posts', async (req, res) => {
   try {
     const { email } = req.query;
+    console.log(email);
     const user = await classofschema2.findOne({ email });
 
     if (user) {
@@ -42,6 +44,7 @@ Router.get('/Profile/Posts', async (req, res) => {
         username: user.username,
         email: user.email, // ✅ include this
       });
+      console.log(user);
     } else {
       res.status(404).json({ message: "User not found" });
     }
@@ -49,6 +52,9 @@ Router.get('/Profile/Posts', async (req, res) => {
     res.status(500).json({ message: "Error retrieving user", error: err });
   }
 });
+const PORT = process.env.PORT || 3000;
+myapp.listen(PORT, () => {
+console.log(`Server is running on port ${PORT}`);
+});
 
-
-myapp.listen(3000,()=> console.log("Server Running"))
+// myapp.listen(3000,()=> console.log("Server Running"))
